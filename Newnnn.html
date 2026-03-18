@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Eid Mubarak</title>
+
+<style>
+
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(#0b1c2a,#07121d);
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.card{
+max-width:420px;
+margin:auto;
+background:rgba(255,255,255,0.08);
+padding:25px;
+border-radius:20px;
+box-shadow:0 0 25px rgba(0,0,0,0.6);
+}
+
+img{
+width:100%;
+max-height:350px;
+object-fit:cover;
+border-radius:15px;
+}
+
+h1{
+color:#ffd966;
+}
+
+input{
+width:90%;
+padding:12px;
+margin-top:15px;
+border-radius:25px;
+border:none;
+outline:none;
+}
+
+button{
+width:95%;
+padding:14px;
+margin-top:10px;
+border:none;
+border-radius:25px;
+font-size:18px;
+cursor:pointer;
+}
+
+.share{
+background:#25D366;
+color:white;
+}
+
+.music{
+background:#ffc107;
+}
+
+.ad-box{
+margin:15px 0;
+display:flex;
+justify-content:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- 🔝 TOP AD -->
+<div class="ad-box" id="ad-top"></div>
+
+<div class="card">
+
+<img src="eid.gif">
+
+<h1>🌙 Eid Mubarak 🌙</h1>
+
+<p>May this Eid bring happiness and blessings</p>
+
+<input id="name" placeholder="Apna naam likhen">
+
+<button class="music" onclick="toggleMusic()">🎵 Music On / Off</button>
+
+<button class="share" onclick="share()">📱 Share on WhatsApp</button>
+
+<!-- 🔸 MIDDLE AD -->
+<div class="ad-box" id="ad-middle"></div>
+
+</div>
+
+<audio id="audio" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔻 BOTTOM AD -->
+<div class="ad-box" id="ad-bottom"></div>
+
+<script>
+
+const audio=document.getElementById("audio")
+
+function toggleMusic(){
+if(audio.paused){
+audio.play()
+}else{
+audio.pause()
+}
+}
+
+function share(){
+let name=document.getElementById("name").value
+if(name==""){
+name="Aapka Dost"
+}
+let url=window.location.href
+
+let text=`🌙 Eid Mubarak from ${name}
+
+${url}`
+
+let whatsapp=`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`
+window.open(whatsapp)
+}
+
+
+// 🔥 Single Ad Loader Function
+function loadAd(containerId){
+
+let container = document.getElementById(containerId)
+
+// Clear container
+container.innerHTML = ""
+
+// Script 1 (config)
+let s1 = document.createElement("script")
+s1.innerHTML = `
+atOptions = {
+'key' : '2a651b76e44dd7a2bad4399dac537c2d',
+'format' : 'iframe',
+'height' : 50,
+'width' : 320,
+'params' : {}
+};
+`
+container.appendChild(s1)
+
+// Script 2 (invoke)
+let s2 = document.createElement("script")
+s2.src = "//www.highperformanceformat.com/2a651b76e44dd7a2bad4399dac537c2d/invoke.js"
+s2.async = true
+
+container.appendChild(s2)
+
+}
+
+
+// ⏳ Delay Ads Load (important)
+setTimeout(function(){
+
+loadAd("ad-top")
+
+setTimeout(()=>loadAd("ad-middle"),1500)
+
+setTimeout(()=>loadAd("ad-bottom"),3000)
+
+},2000)
+
+</script>
+
+</body>
+</html>
